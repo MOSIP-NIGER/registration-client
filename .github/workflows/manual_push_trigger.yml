@@ -11,7 +11,7 @@ jobs:
     name: Build and push Registration Client 1.2.0.3
     runs-on: ubuntu-24.04
     env:
-      NAMESPACE: ${{ secrets.DEV_NAMESPACE_DOCKER_HUB }}
+      NAMESPACE: ${{ secrets.DEV_NAMESPACE_DOCKER_HUB1 }}
       SERVICE_NAME: registration-client
       SERVICE_LOCATION: registration
       IMAGE_TAG: "1.2.0.3"
@@ -84,7 +84,7 @@ jobs:
           DOCKER_USERNAME: ${{ secrets.ACTOR_DOCKER_HUB1 }}
           DOCKER_PASSWORD: ${{ secrets.RELEASE_DOCKER_HUB1 }}
         run: |
-          test -n "$NAMESPACE" || { echo 'Missing secret: DEV_NAMESPACE_DOCKER_HUB'; exit 1; }
+          test -n "$NAMESPACE" || { echo 'Missing secret: DEV_NAMESPACE_DOCKER_HUB1'; exit 1; }
           test -n "$DOCKER_USERNAME" || { echo 'Missing secret: ACTOR_DOCKER_HUB1'; exit 1; }
           test -n "$DOCKER_PASSWORD" || { echo 'Missing secret: RELEASE_DOCKER_HUB1'; exit 1; }
 
